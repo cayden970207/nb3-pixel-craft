@@ -40,6 +40,7 @@ CFG = {
     "arm_ra": 1.75, "arm_rb": 1.65, "hand_r": 3.0,
     "leg_ra": 2.35, "leg_rb": 2.05, "ankle_r": 1.9,
     "foot_r": 2.0, "toe_len": 3.8, "ankle_y0": 1.85,
+    "arm_seam": False,      # this body is drawn at 72 degrees and reads well without the extra line
     "crease_dz": 2.4,
     "eye_w": 3, "eye_h": 4,
 }
@@ -246,7 +247,7 @@ def build_cycles():
             r_arm_swing=+68.0, l_arm_swing=+76.0,
             r_elbow_bend=32.0, l_elbow_bend=36.0, lean_deg=2.0, air_lift=2.5,
         ),
-        # f2: Apex Mid-Air Tuck (Signature cute MapleStory jump!)
+        # f2: Apex Mid-Air Tuck (the signature cute jump!)
         build_side2_frame(
             bob=0.0, r_leg_fwd=-5.2, l_leg_fwd=+5.0,
             r_foot_lift=4.4, l_foot_lift=3.6,
@@ -319,7 +320,7 @@ def build_all():
         manifest = json.load(f)
 
     manifest["perspectives"]["side2"] = {
-        "label": "2D 横版卷轴 2 向 (Side-Scroller Chibi · MapleStory Style)",
+        "label": "2D 横版卷轴 2 向 (Side-Scroller Chibi)",
         "dirs": [
             {"code": "R", "dirNum": 2, "yaw": 72.0},
             {"code": "L", "dirNum": 6, "yaw": 288.0},
@@ -330,13 +331,13 @@ def build_all():
     }
     manifest["archetypes"]["side_chibi_64"] = {
         "id": "side_chibi_64",
-        "name": "2D 横版萌系大头（冒险岛风格）",
+        "name": "2D 横版萌系大头",
         "enName": "Side-Scroller Chibi (64×64)",
         "cell": 64,
         "footY": 58,
         "targetH": "54–58px",
         "ratio": "~1.8 头身",
-        "games": "MapleStory 冒险岛 · 2D 横版萌系 MMO / 平台冒险",
+        "games": "2D 横版萌系 MMO · 平台冒险",
         "styleNote": "头身解耦（头 24° 微正脸显双眼 + 身体 72° 纯 2D 横版平地），对称 1px 轻弹步态（180ms/帧），大圆手外露防遮挡；仅需 1 次 NB3 1×4 调用即可自动镜像左右双向",
         "perspectives": ["side2"],
         "cycles": ["idle", "walk", "run", "jump"],

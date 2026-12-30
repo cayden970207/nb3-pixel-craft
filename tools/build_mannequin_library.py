@@ -4,10 +4,10 @@
 Generates 4 iconic game body archetypes x 2 camera perspectives x 3 locomotion cycles (24 sheets total):
 
 Body Archetypes (tailored anatomically per resolution — NEVER blindly scaled!):
-  1. chibi_32   : 32x32 cell (~25px tall, ~1.8 heads) — Ultra-cute Chibi (Pokémon GBA/DS, Minish Cap, 16-bit JRPG)
-  2. cozy_48    : 48x48 cell (~35px tall, ~2.2 heads) — Cozy Indie RPG (Stardew Valley, Eastward, Moonlighter)
-  3. studio_64  : 64x64 cell (~43-48px tall, ~2.7 heads) — Refined Studio Iso/RPG (Witchbrook, Sea of Stars, Chrono Trigger)
-  4. heroic_128 : 128x128 cell (~84-88px tall, ~3.7 heads) — Tall Heroic HD Pixel (Fire Emblem / Octopath / Castlevania-scale)
+  1. chibi_32   : 32x32 cell (~25px tall, ~1.8 heads) — Ultra-cute Chibi (handheld creature-collecting, small-hero adventures, 16-bit JRPG)
+  2. cozy_48    : 48x48 cell (~35px tall, ~2.2 heads) — Cozy Indie RPG (Farm life, small-town stories, shop-keeping adventures)
+  3. studio_64  : 64x64 cell (~43-48px tall, ~2.7 heads) — Refined Studio Iso/RPG (Isometric life sims, modern retro JRPGs)
+  4. heroic_128 : 128x128 cell (~84-88px tall, ~3.7 heads) — Tall Heroic HD Pixel (tactics RPG / HD-2D adventure / gothic action scale)
 
 Camera Perspectives:
   - iso8      : 2:1 Isometric 8-direction (S, SE, E, NE, N, NW, W, SW) x 8 frames
@@ -25,8 +25,6 @@ from PIL import Image, ImageDraw, ImageFont
 OUT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAN_ROOT = os.path.join(OUT_ROOT, "mannequins")
 QC_DIR = os.path.join(OUT_ROOT, "scratch_qc")
-os.makedirs(MAN_ROOT, exist_ok=True)
-os.makedirs(QC_DIR, exist_ok=True)
 
 # Unified 4-tone neutral greyscale limb-coding palette
 COL_OUTLINE = (18, 18, 22, 255)      # #121216 Pitch Charcoal (1px closed outline + creases + eyes)
@@ -62,7 +60,7 @@ PERSPECTIVES = {
     },
     "topdown4": {
         "label": "俯视 4 向 (Top-Down RPG)",
-        "pitch_sin": 0.50,    # classic 3/4 oblique top-down (Stardew / Zelda / Eastward)
+        "pitch_sin": 0.50,    # classic 3/4 oblique top-down (farm, town and adventure RPGs)
         "dirs": [
             (0, "S", 0.0),    # Down
             (2, "E", 90.0),   # Right
@@ -82,7 +80,7 @@ ARCHETYPES = {
         "foot_y": 27.0,
         "target_h": "22–24px",
         "ratio": "~1.8 头身",
-        "games": "Pokémon GBA/DS · 塞尔达缩小帽 · 经典 16-bit 萌系 JRPG",
+        "games": "掌机收集养成 · 小勇者冒险 · 经典 16-bit 萌系 JRPG",
         "style_note": "超大圆头占身高近一半，短萌四肢，极致辨识度，预留帽子/兽耳顶空，适合轻量萌系/宠物/种田游戏",
         "nb3_grid": (96, 54),     # 2560/96 = 26.7 real px per virtual px!
         "nb3_centers": [13, 36, 59, 82],
@@ -113,7 +111,7 @@ ARCHETYPES = {
         "foot_y": 40.5,
         "target_h": "33–35px",
         "ratio": "~2.2 头身",
-        "games": "Stardew Valley 星露谷 · Eastward 东方 · Moonlighter",
+        "games": "农场生活 · 小镇故事 · 开店冒险",
         "style_note": "可爱圆润大头与服饰可读性的黄金平衡，比 64px 更敦实软萌，最具生活烟火感",
         "nb3_grid": (128, 72),    # 20x real px per virtual px!
         "nb3_centers": [17, 48, 79, 110],
@@ -121,7 +119,7 @@ ARCHETYPES = {
         "nb3_grid_2x4": (140, 105),  # 4:3 single-shot 8-frame (2304/140 = 16.5x at 2K!)
         "nb3_centers_2x4": [18, 53, 88, 123],
         "nb3_row_base_y_2x4": [48, 100],
-        # Chunkier Stardew/Eastward ~2.2-head anatomy (distinct from sleeker studio_64!)
+        # Chunkier ~2.2-head anatomy (distinct from sleeker studio_64!)
         "head_rx": 6.8, "head_ry": 6.4, "head_rz": 6.3,
         "head_y": 27.6, "neck_r": 0.0,
         "chest_rx": 5.0, "chest_ry": 3.9, "chest_rz": 4.1, "chest_y": 17.8,
@@ -144,7 +142,7 @@ ARCHETYPES = {
         "foot_y": 57.9,
         "target_h": "56–59px",
         "ratio": "~2.7 头身",
-        "games": "Witchbrook · Sea of Stars 星之海 · Chrono Trigger",
+        "games": "等距生活模拟 · 新复古 JRPG · 时空冒险 RPG",
         "style_note": "56–59px 顶配精致标杆比例：与 59px 造型母版 1:1 零缩水对齐，柔色闭合描边、宝石高光大眼、层叠衣袍/披风/发簪/赛博机能装备细节全拉满，全能首选",
         "nb3_grid": (160, 90),    # 2720/160 = 17.0x real px per virtual px (1:1 zero-shrink match for 56-59px starters!)
         "nb3_centers": [20, 60, 100, 140],
@@ -177,7 +175,7 @@ ARCHETYPES = {
         "foot_y": 110.0,
         "target_h": "84–88px",
         "ratio": "~3.7 头身",
-        "games": "高清战棋/火纹 · 八方旅人高精立绘 · 恶魔城/渎神动作像素",
+        "games": "高清战棋 · 高精立绘冒险 · 哥特动作像素",
         "style_note": "经典高清战棋/动作像素 3.7 头身黄金比例：自然落肩、收腰分臂、修长收踝双腿与稳健步态，适合精细铠甲、披风与武器剪影",
         "nb3_grid": (256, 144),   # 2720/256 = 10.6 real px per virtual px (still 2x above 5.25x iron law!)
         "nb3_centers": [33, 96, 160, 223],
@@ -360,6 +358,21 @@ class PixelZCanvas:
                 leg_seams |= (self.pbuf == PID_L_LEG) & nb_r & (~crease) & (~nb_cr)
             crease |= leg_seams
 
+        # The bright RIGHT arm over the bright chest (and leg) lies too near for the depth rule: without this line
+        # the near arm melts into the body in SE / E / NE, the very directions that are generated and mirrored.
+        if dir_code_num not in (0, 4) and cfg.get("arm_seam", True):
+            arm = self.pbuf == PID_R_ARM
+            chest_ys = np.where(self.pbuf == PID_CHEST)[0]
+            if arm.any() and len(chest_ys):
+                cut = int(chest_ys.min()) + max(1, int(round(4.0 * cfg["cell"] / 64.0)))
+                under = np.isin(self.pbuf, (PID_CHEST, PID_WAIST, PID_R_LEG)) & (np.arange(self.h)[:, None] >= cut)
+                seam = np.zeros((self.h, self.w), dtype=bool)
+                for dy_a, dx_a in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+                    nb_arm = np.roll(np.roll(arm, dy_a, axis=0), dx_a, axis=1)
+                    nb_cr = np.roll(np.roll(crease, dy_a, axis=0), dx_a, axis=1)
+                    seam |= under & nb_arm & ~crease & ~nb_cr
+                crease |= seam
+
         # Remove isolated 1px orphan crease specks
         dark_union = outer_ring | crease
         c_nb = np.zeros((self.h, self.w), dtype=int)
@@ -466,8 +479,10 @@ def build_frame(cfg, pitch_sin, kind, f_idx, dir_code_num, yaw_deg):
         r_arm_swing = 5.0 - 3.0 * breath
         l_elbow_bend = 16.0 + 4.0 * breath
         r_elbow_bend = 16.0 + 4.0 * breath
-        l_leg_fwd = cfg["idle_stagger"]
-        r_leg_fwd = -cfg["idle_stagger"]
+        # Straight from the side a small step leaves only a dark ball of the far foot: open the step until it reads as a foot
+        stagger = max(cfg["idle_stagger"], 4.3 * cfg["cell"] / 64.0) if dir_code_num in (2, 6) else cfg["idle_stagger"]
+        l_leg_fwd = stagger
+        r_leg_fwd = -stagger
 
     elif kind == "walk":
         use_inline_foot = True
@@ -642,8 +657,9 @@ def export_nb3_cards(sheet, cfg, persp_id, kind, out_card_dir):
                     continue
                 cr = arr[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
                 fh, fw = cr.shape[:2]
-                ty = max(2, min(gh - 2 - fh, int(ys.min()) + dy_shift))
-                tx = max(1, min(gw - 1 - fw, int(round(centers[k] - fw / 2.0))))
+                # The whole cell is laid on the slot, never its bounding box: a swinging arm must not push the body sideways
+                ty = max(1, min(gh - 1 - fh, int(ys.min()) + dy_shift))
+                tx = max(1, min(gw - 1 - fw, int(centers[k] - cell // 2 + int(xs.min()))))
                 canvas.alpha_composite(Image.fromarray(cr, "RGBA"), (tx, ty))
             # Integer/crisp nearest upscale to 16:9 2K (2560x1440)
             up = canvas.convert("RGB").resize((up_w, up_h), Image.NEAREST)
@@ -673,7 +689,20 @@ def export_nb3_cards(sheet, cfg, persp_id, kind, out_card_dir):
             up2.save(f"{out_card_dir}/ref2_{kind}_{dcode}_2x4.png")
 
 
+def qc_font(size):
+    """A font that can write Chinese, wherever this runs; the boards are only for looking, never a reason to stop."""
+    for path in ("/System/Library/Fonts/STHeiti Medium.ttc", "C:/Windows/Fonts/msyh.ttc",
+                 "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"):
+        try:
+            return ImageFont.truetype(path, size)
+        except OSError:
+            pass
+    return ImageFont.load_default(size)
+
+
 def build_all():
+    os.makedirs(MAN_ROOT, exist_ok=True)
+    os.makedirs(QC_DIR, exist_ok=True)
     cat_path = f"{MAN_ROOT}/MANNEQUIN_CATALOG.json"
     if os.path.exists(cat_path):
         with open(cat_path, "r", encoding="utf-8") as f:
@@ -725,8 +754,8 @@ def build_all():
         json.dump(manifest, f, ensure_ascii=False, indent=2)
 
     # Render Master Comparison QC Board 1: All 4 Archetypes Walk (Iso8 SE + TopDown4 S & E) side-by-side!
-    font = ImageFont.truetype("/System/Library/Fonts/STHeiti Medium.ttc", 14)
-    font_s = ImageFont.truetype("/System/Library/Fonts/STHeiti Medium.ttc", 12)
+    font = qc_font(14)
+    font_s = qc_font(12)
     LW = 316
     bd = Image.new("RGBA", (LW + 8 * 116, 42 + 4 * 124), (226, 218, 206, 255))
     dr = ImageDraw.Draw(bd)
