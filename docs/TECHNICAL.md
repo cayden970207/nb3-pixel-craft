@@ -231,6 +231,12 @@ git clone https://github.com/cayden970207/nb3-pixel-craft.git ~/.claude/skills/n
 git clone https://github.com/cayden970207/nb3-pixel-craft.git ./.agents/skills/nb3-pixel-character-craft
 ```
 
+Or as an Antigravity plugin / 或者作为 Antigravity 插件：
+
+```bash
+agy plugin install https://github.com/cayden970207/nb3-pixel-craft
+```
+
 ### Only one / 只装一个
 ```bash
 # Any agent, with npx skills (take --skill away for the whole family)
@@ -333,6 +339,7 @@ nb3-pixel-craft/
 ├── SKILL.md                       # The character skill + the signpost to its three sisters
 ├── README.md                      # Bilingual visual tour & quickstart
 ├── LICENSE                        # Dual License: CC0-1.0 (art/starters/mannequins) + MIT (code)
+├── .antigravity-plugin/           # Antigravity plugin: all four skills
 ├── .claude-plugin/                # Claude Code plugin & marketplace: all four skills, or one
 ├── skills/                        # 🆕 V3.1 Three complete sister skills, each usable alone
 │   ├── nb3-pixel-scene-craft/     # 🏡 Living isometric scenes: kit, starter place, 30 ready props + painted 5.25× road

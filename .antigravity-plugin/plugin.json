@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "nb3-pixel-character-craft",
+  "displayName": "Nano Banana 3 Pixel Craft",
+  "version": "3.1.0",
+  "description": "Pixel-art skills for AI agents: characters and four-legged pets as game-ready sprite sheets, plus three sister skills for whole living isometric scenes, props / plants / small animals, and paper-doll clothes.",
+  "author": {
+    "name": "cayden970207",
+    "url": "https://github.com/cayden970207"
+  },
+  "homepage": "https://github.com/cayden970207/nb3-pixel-craft#readme",
+  "repository": "https://github.com/cayden970207/nb3-pixel-craft",
+  "license": "MIT AND CC0-1.0",
+  "keywords": ["pixel-art", "sprite-sheet", "isometric", "walk-cycle", "scene", "props", "paper-doll", "nano-banana"],
+  "logo": "starters/heroic_128/west_fantasy_starter.png",
+  "skills": "./",
+  "suggestedPrompts": [
+    "Restyle the studio_64 jp_urban starter into a café barista and make a topdown4 walk sprite sheet for Godot 4",
+    "Turn my character photo into a side2 side-scroller walk sprite sheet",
+    "Make an 8-direction walk sprite sheet of my cat with quad_iso8"
+  ]
+}
