@@ -1,3 +1,5 @@
+import contextlib
+import io
 import os
 import sys
 import tempfile
@@ -44,6 +46,18 @@ class WindowTools(unittest.TestCase):
         for n in (256, 512):
             f = self.save(f"b{n}.png", art(2, n, n * 9 // 16), (2720, 1530))
             self.assertEqual(w.main(["grid", f]), 1)
+
+    def test_a_grid_next_to_ours_is_named_and_read(self):
+        a = art(3, 376, 211)
+        f = self.save("near.png", a, (2720, 1530))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(w.main(["grid", f]), 1)
+        self.assertIn("back --across 376", out.getvalue())
+        self.assertEqual(w.main(["back", "--answer", f, "--across", "376", "--out", self.p("near_1x.png")]), 0)
+        g = w.rgb(self.p("near_1x.png"))
+        self.assertEqual(g.shape[1], 376)
+        self.assertLess((np.abs(g[:208].astype(int) - a[:208]).sum(-1) > 12).mean(), .02)
 
     def test_take_only_in_the_mask_and_cut_things_are_reported(self):
         scene = np.zeros((300, 500, 3), "u1") + 150

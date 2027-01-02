@@ -212,6 +212,20 @@ It needs an image model. Our first two places, a library with a garden and a lar
 
 → [Scene skill](./skills/nb3-pixel-scene-craft/SKILL.md) · [all parts](./skills/nb3-pixel-scene-craft/references/kit-parts.md) · [movement](./skills/nb3-pixel-scene-craft/references/movement.md) · [ground to walk on](./skills/nb3-pixel-scene-craft/references/walkable.md)
 
+### The same place, seen from above
+
+<p align="center"><img src="./skills/nb3-pixel-topdown-craft/samples/trial/home_night.webp" width="100%" alt="A small house in the snow at night, seen from the corner and seen from above"></p>
+
+Left isometric, right top-down, the view of farming and village games. **It is the same house.** The place is described once in metres and drawn from both cameras, so door, garden and path stay where they are. Then an image model paints it, first the left picture, then the right one.
+
+Good for planting, opening doors and picking things up. It is a new set of pictures, though: an isometric town cannot be changed over, and the two views do not belong into one game. So far we have made pictures this way, not yet a place to walk in.
+
+**Cost:** the two views above took four pictures, US$0.10, each right the first time. The night is free.
+
+**Say for example:** *“Use nb3-pixel-topdown-craft. I want a farmhouse with a vegetable garden, seen from above. Show me the plan from both sides and the price before you paint.”*
+
+→ [Top-down skill](./skills/nb3-pixel-topdown-craft/SKILL.md) · [the words of an order](./skills/nb3-pixel-topdown-craft/references/prompts.md) · [one small scene, rich as a picture](./skills/nb3-pixel-scene-craft/references/small-rich-scene.md)
+
 ## 4. Things, plants and small animals
 
 <table><tr>
@@ -345,6 +359,8 @@ The kit is free. You pay only for pictures that Nano Banana 3 paints, at your ow
 | One everyday action | 1–2 | US$0.03–0.05 |
 | New piece of clothing | 2 | US$0.05 |
 | Painted thing | 1 | US$0.03 |
+| One small scene, rich as a picture | 2–4 | US$0.05–0.10 |
+| The same place isometric and from above | 4 | US$0.10 |
 | Place made by code, sample clothes, furniture | 0 | free |
 
 The large size `heroic_128` needs twice as many pictures for each direction. Sometimes a picture fails and has to be made again. Your agent has to tell you the price before it orders anything.
@@ -357,6 +373,7 @@ The large size `heroic_128` needs twice as many pictures for each direction. Som
 - The guide figures of the 14 actions were redrawn not long ago. Since then only the tea has been painted over for real. Test one direction first with the others.
 - Seated figures were tried in the 64 size. For the other sizes the measures are calculated.
 - Three lights are proven for places outdoors. Rooms at night need more tries.
+- Places seen from above are pictures so far. Walking in them, sitting and standing behind things is not built yet.
 - An image model makes mistakes. That is why there is a test first, and why you should look yourself.
 
 ## For AI agents
@@ -369,6 +386,7 @@ You are the agent that reads this for somebody? Do it like this.
 |---|---|
 | a person, a four-legged pet, walking, running, an everyday action | [`nb3-pixel-character-craft`](./SKILL.md) |
 | a whole place, light, water, ground to walk on | [`nb3-pixel-scene-craft`](./skills/nb3-pixel-scene-craft/SKILL.md) |
+| a place seen from above, or an isometric place turned into top-down | [`nb3-pixel-topdown-craft`](./skills/nb3-pixel-topdown-craft/SKILL.md) |
 | one thing, a plant, a bird, a fish, a picture to repair | [`nb3-pixel-prop-craft`](./skills/nb3-pixel-prop-craft/SKILL.md) |
 | clothes that change, an action for everybody | [`nb3-pixel-paperdoll-craft`](./skills/nb3-pixel-paperdoll-craft/SKILL.md) |
 | people on chairs, at counters, in doors | [`figures-and-objects.md`](./skills/nb3-pixel-paperdoll-craft/references/figures-and-objects.md) |
@@ -397,6 +415,6 @@ You are the agent that reads this for somebody? Do it like this.
 
 Pictures are [CC0](./LICENSE): use them in your game, free, no credit needed. Code and text are MIT.
 
-Not free, only to look at, all rights reserved: the screenshots of the author's game, which are all pictures in `docs/home/game/` and `skills/nb3-pixel-scene-craft/samples/game/`, and `skills/nb3-pixel-paperdoll-craft/samples/in_a_game.gif`.
+Not free, only to look at, all rights reserved: the screenshots of the author's game, which are all pictures in `docs/home/game/` and `skills/nb3-pixel-scene-craft/samples/game/`, and `skills/nb3-pixel-paperdoll-craft/samples/in_a_game.gif`; and the trial pictures in `skills/nb3-pixel-scene-craft/samples/trial/` and `skills/nb3-pixel-topdown-craft/samples/trial/`.
 
 *This repository used to be called `nb3-pixel-character-craft`. Old links still work, and nothing you installed has to change.*

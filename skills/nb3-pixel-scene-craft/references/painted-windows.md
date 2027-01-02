@@ -124,6 +124,8 @@ More rules for the pictures:
 - **The best place for a standard is inside picture 1.** A small finished tree standing beside the flat crown gave the same hand at once, after two tries with the tree in picture 2 had failed.
 - **Flat light shapes are copied as they are.** Two tones in a crown come back as icing on a cake. One tone, and the light in words.
 - **Say what is NOT there** when the answer could invent something: "behind this edge there is only open sea, no second platform". What was not ordered is not taken over, however pretty: a third house, a second deck and a twin rock stayed out.
+- **The answer may be painted on a grid next to yours**, 440 squares instead of 448 for example. `W grid` says so. Read it with `W back --across 440` and make the next lay-out that much smaller; never press it onto your own grid.
+- **A wider window works too:** 448 x 252, enlarged 6 times, when one large thing has to be in one window (`W grid --want 448`).
 - **Say in words** how large the parts are, counted in squares, and what is unclear ("the brown field behind the column is floor").
 
 The block of words that goes at the end of every order:
@@ -181,6 +183,8 @@ Books, cups, tools and flowers decide how rich the place feels from near. Paint 
 6. **One little story:** the leaning book, the open drawer, the blanket over the chair.
 7. **Never the same order twice.**
 8. A thing that must be recognised (a newspaper) gets a small block with its few big parts, and the words "nothing smaller than this".
+9. **Lay all of them out beside a person before you order.** On a table 2 to 3 times true size, on the ground at most 1.5 times, furniture never, and one scale for everything on the same table. We painted a whole cafe's worth too large and had to do it again. Table, picture and words: `small-rich-scene.md`, "How large is a small thing?".
+10. **Every corner is a small scene with its own star**, not an even sprinkling. What makes a small scene rich stands in `small-rich-scene.md` as well.
 
 ---
 
@@ -281,6 +285,8 @@ The first three are the ones the maker overlooks and the owner sees at once.
 | A second deck in the open sea, a third house, the same rock twice | a complete thing stood in picture 2 | small parts only, and say what is not there |
 | Floor boards standing upright | the pattern was described in words | `boards`, laid out one by one |
 | A railing with narrow and wide fields | every window had its own measure | posts and rings as flat lines, one width |
+| A jug as high as an arm, a tool box up to the hip | small things enlarged to get detail, no person beside the plan | sizes of `small-rich-scene.md`, a person beside every plan |
+| A record sleeve through the railing | a thing in front of another put into a place where something stands close before it | look at every exchanged thing in its place at 4x |
 | Seats of a boat over its side | the fault stood in our block | look at the blocks at 4x |
 | One jetty half brown, half grey | both halves ordered in one wave, each without the other | the second half after the first, with its boards in the window |
 | Invisible steps under the feet | the picture was made level, the walk map was not | change both together, measure height and speed while walking |

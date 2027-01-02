@@ -4,7 +4,8 @@ Dual License for nb3-pixel-scene-craft (Pixel Barista)
 1. Pictures (`samples/`, `kit/library/`, `kit/page/*.png`): CC0 1.0 Universal (Public Domain)
    https://creativecommons.org/publicdomain/zero/1.0/
 
-   Exception: `samples/game/` shows a game. Those pictures are NOT CC0 and not
+   Exception: `samples/game/` and `samples/trial/` show a game and its trials.
+   Those pictures are NOT CC0 and not
    free to use: all rights reserved by the author of the game. They may be shown
    together with this skill.
 

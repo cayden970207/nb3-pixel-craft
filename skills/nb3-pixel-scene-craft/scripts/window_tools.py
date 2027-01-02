@@ -113,19 +113,24 @@ def cmd_card(o):
 
 
 def cmd_grid(o):
-    bad = 0
+    bad = other = 0
     for f in o.files:
-        s = grid_scores(rgb(f), (o.want,))
+        s = grid_scores(rgb(f), range(round(o.want * .95), round(o.want * 1.05) + 1))
         ok = s[0][1] == o.want and s[0][0] >= .3
-        bad += not ok
-        print(("good" if ok else "BAD ").ljust(5), f, " ".join(f"{n}:{v:.2f}" for v, n in s[:3]))
-    if bad:
-        print(f"{bad} not on a grid of {o.want}. Do not use them: brought to your grid they get pixels of two sizes. Usual cause: one of the pictures you sent has larger pixels than the other.")
+        near = not ok and s[0][0] >= .3 and abs(s[0][1] - o.want) < .05 * o.want
+        bad, other = bad + (not ok), other + near
+        far = [x for x in s if x[1] == s[0][1] or abs(x[1] - s[0][1]) > 3]                # the next numbers are only its slopes
+        print(("good" if ok else "BAD ").ljust(5), f, " ".join(f"{n}:{v:.2f}" for v, n in far[:3]))
+        if near:
+            print(f"      a clean grid of {s[0][1]}: read it with  back --across {s[0][1]}  and make the next lay-out {s[0][1] / o.want:.4f} times as large. Never press it onto {o.want}")
+    if bad > other:
+        print(f"{bad - other} not on a grid of {o.want}. Do not use them: brought to your grid they get pixels of two sizes. Usual cause: one of the pictures you sent has larger pixels than the other.")
     return 1 if bad else 0
 
 
 def cmd_back(o):
-    g, c = to_grid(rgb(o.answer))
+    a = rgb(o.answer)
+    g, c = to_grid(a, o.across, int(a.shape[0] * o.across / a.shape[1] + .25))
     Image.fromarray(g).save(new_file(o.out, o.answer))
     print(f"{o.out}: squares with two colours {(c > .07).mean() * 100:.1f} % (up to 6 good, over 20 paint again), lone squares {lone(g)[1:-1, 1:-1].mean() * 100:.1f} % (up to 8 good, flowers up to 12)")
 
@@ -225,7 +230,7 @@ def main(argv=None):
     s = p.add_subparsers(dest="cmd", required=True)
     c = s.add_parser("card"); c.add_argument("--picture", required=True); c.add_argument("--at", default="0,0"); c.add_argument("--scale", type=int, default=7); c.add_argument("--out", required=True); c.set_defaults(f=cmd_card)
     c = s.add_parser("grid"); c.add_argument("files", nargs="+"); c.add_argument("--want", type=int, default=W); c.set_defaults(f=cmd_grid)
-    c = s.add_parser("back"); c.add_argument("--answer", required=True); c.add_argument("--out", required=True); c.set_defaults(f=cmd_back)
+    c = s.add_parser("back"); c.add_argument("--answer", required=True); c.add_argument("--across", type=int, default=W, help="when `grid` found another number near yours"); c.add_argument("--out", required=True); c.set_defaults(f=cmd_back)
     c = s.add_parser("take"); c.add_argument("--scene", required=True, help="the scene as it was SENT"); c.add_argument("--at", required=True); c.add_argument("--answer", required=True); c.add_argument("--mask", required=True); c.add_argument("--limit", type=float, default=.05); c.add_argument("--all", action="store_true", help="everything in the mask, also what did not change"); c.add_argument("--layer", help="the taken part alone, clear background"); c.add_argument("--out", required=True); c.set_defaults(f=cmd_take)
     c = s.add_parser("beside"); c.add_argument("--picture", required=True); c.add_argument("--figure", required=True); c.add_argument("--at", required=True, help="where the feet stand"); c.add_argument("--around", type=int, default=70); c.add_argument("--zoom", type=int, default=6); c.add_argument("--out", required=True); c.set_defaults(f=cmd_beside)
     c = s.add_parser("boards"); c.add_argument("--picture", required=True); c.add_argument("--mask", required=True, help="white = floor"); c.add_argument("--pattern", choices=("herringbone", "rising", "falling"), default="herringbone"); c.add_argument("--width", type=int, default=6, help="of a board, in art pixels"); c.add_argument("--at", default="0,0", help="keep this the same for all windows of one floor"); c.add_argument("--out", required=True); c.set_defaults(f=cmd_boards)

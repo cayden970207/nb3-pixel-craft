@@ -16,7 +16,7 @@ license: Pictures CC0-1.0, code and text MIT. See LICENSE.
 compatibility: Road 1 needs Blender 5.2 and Python 3.12 with numpy, scipy, numba and Pillow; Node 22 and Chrome for tests and films. Roads 2 and 3 need Python and an image model that takes pictures (Nano Banana 3).
 ---
 
-# Pixel scenes (`nb3-pixel-scene-craft`, V7.3)
+# Pixel scenes (`nb3-pixel-scene-craft`, V7.4)
 
 ![Heron Mill, the scene this skill starts you with, in all three lights](samples/heron_mill_day.gif)
 
@@ -36,7 +36,10 @@ This is **Heron Mill**, the starter: built, lit, moved and made walkable by the 
 
 When nobody said which: Road 3 if there is an image model and the place shall look rich from near, else Road 1. Road 1 is proven on several places, Road 3 on three so far: say so. Do not mix Road 2 with the others in one picture. A painted tile has one light baked in, and every repaint moves something.
 
+**One small corner that shall be rich as a picture** (2 to 4 pictures, nobody walks in it): `references/small-rich-scene.md`.
+
 **Another skill is the right one** for
+- the same place seen from above (3/4 top-down), or a place of that kind from nothing: `nb3-pixel-topdown-craft`
 - a single prop, plant or small animal: `nb3-pixel-prop-craft`
 - characters and pets that walk in 8 directions: `nb3-pixel-character-craft`
 - one body with clothes that can be changed: `nb3-pixel-paperdoll-craft`
@@ -111,7 +114,7 @@ Four things that decide whether a picture comes back right the first time:
 - **Picture 2 holds small parts on magenta, never a whole thing:** whatever is complete in it is copied into your place.
 - **Patterns are laid out, not described:** `window_tools.py boards` for floors, every post and ring of a railing as a flat line.
 - **The standard stands finished inside picture 1** where it can.
-- **Mistakes of the lay-out come back painted.** Look at it at 4x before you order.
+- **Mistakes of the lay-out come back painted.** Look at it at 4x before you order, and with a person beside it: small things that were enlarged for the sake of detail are the mistake one sees first.
 
 ## Checks before you show it
 
@@ -133,6 +136,7 @@ Then look yourself, region by region, at 3x.
 | `references/walkable.md` | walking, sitting, standing behind things, light on people, use in a game |
 | `references/painted-master.md` | Road 2: rules, modes A, B, C with commands, what is new since V6.2 |
 | `references/painted-windows.md` | Road 3 from start to end: order of work, space, what to send, waves, things, small things, drawing rules, last look, what went wrong and why |
+| `references/small-rich-scene.md` | one small scene in 2 to 4 pictures; why it looks richer than a large one; how large small things may be beside a person; words for snow |
 | `references/v62-studio-production-gates.md` | Road 2: ladder of sizes, tools, audit, several zones; section 3 for all roads |
 | `references/mode-greybox-prompts.md`, `mode-pure2d-prompts.md` | the prompts of Road 2, word for word |
 | `references/lossless-525x-reforge-and-extract.md` | Mode C: exchange furniture without touching the rest |
@@ -144,7 +148,7 @@ Then look yourself, region by region, at 3x.
 | `starter_scene/` | Heron Mill, the small finished scene |
 | `scripts/` | `new_project check_scene` (Road 1) · `maps_from_passes domino_v52 atomic_domino domino_tile_tools audit_map_completeness patch_1to1 asset_extractor_v2 qa_scene_audit water_25d_utils threejs_7pass_template` (Road 2) · `window_tools` (Road 3, painting: `card grid back take beside boards`) · `scene_tools` (Road 3, afterwards: `audit` who is hidden badly, `light` sunset and night) · `toapis_nb3` (orders pictures, all) |
 | `tests/` | `python3 -m unittest discover -s SKILL/tests` for the tile, window and scene tools |
-| `samples/` | pictures made with this skill. `samples/game/` shows the author's own game and is not free to use |
+| `samples/` | pictures made with this skill. `samples/game/` and `samples/trial/` show the author's own pictures and are not free to use |
 
 ## Known limits
 

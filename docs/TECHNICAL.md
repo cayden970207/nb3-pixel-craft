@@ -8,8 +8,8 @@ Commands are run from the top folder of the repository.
 ---
 
 > **Part of the [☕ Pixel Barista](https://github.com/cayden970207/pixel-barista) curated pixel-art game craft collection.**  
-> **🏠 V3.1 (`v3.1.0`) — One Repository, Four Pixel Skills! Characters & pets · whole living scenes · props, plants & small animals · paper dolls. One `git clone` gives you all of them, or take just one.**  
-> **V3.1 全新：四个像素技能搬进同一个家！角色与宠物 · 会动的整张场景 · 道具植物小动物 · 纸娃娃换装。一次 `git clone` 全部带走，也可以只装其中一个。老用户 `git pull` 即可，原来的角色技能一个文件都没有搬动。**  
+> **🏠 V3.1 (`v3.1.0`) — One Repository, Five Pixel Skills! Characters & pets · whole living scenes · the same place top-down · props, plants & small animals · paper dolls. One `git clone` gives you all of them, or take just one.**  
+> **V3.1 全新：五个像素技能搬进同一个家！角色与宠物 · 会动的整张场景 · 等距转俯视 · 道具植物小动物 · 纸娃娃换装。一次 `git clone` 全部带走，也可以只装其中一个。老用户 `git pull` 即可，原来的角色技能一个文件都没有搬动。**  
 > **V3 (`v3.0.0`) — Now Supporting Humanoids AND 🆕 Non-Human Parametric 8-Dir Quadruped Pets (`quad_iso8` — Dogs, Cats, Teacup Piggies, Spirit Foxes + Live Agent Anatomy Sliders!) alongside `iso8` · `topdown4` · `side2` (2D Side-Scroller Chibi)!**  
 > **Pick a Studio Style Starter → Restyle into Your Character or Pet in Nano Banana 3 → Stamp onto 100% Clean-Room CC0 2-Bone IK Mannequins → Native-Pitch Extract & Auto-Mirror into a Game-Ready Sprite Sheet for Godot 4 / Unity / Phaser 3 / RPG Maker.**  
 > **V3 重磅升级：正式迈入「非人类 8 向像素生物」时代！新增参数化四足 4-Leg 2-Bone IK 引擎（内置 `cat_chibi` / `dog_shiba` / `teacup_piggy` / `fox_spirit` 四大物种白模），并支持 Agent 按物种特征实时调参（头身比/身长/胖瘦/腿长/吻部/耳/尾）1 秒现算专属白模，彻底告别“猫套狗骨架、宠物猪变农场猪”！**
@@ -18,9 +18,9 @@ Commands are run from the top folder of the repository.
 
 ## 🫀 What's New in **V3.1** (`v3.1.0`)?
 
-1. **🏠 One home**: the scene skill (now **V7.1**, with a third road: [places painted window by window](../skills/nb3-pixel-scene-craft/references/painted-windows.md)), and the new prop and paper-doll skills live in `skills/`. `studio_64` characters, paper dolls, props and scenes share one scale (a person is 57 px tall, 32 px are one metre), one ground row and one camera, so a character, a chair and a street from different folders fit together at once.
+1. **🏠 One home**: the scene skill (now **V7.4**, with a third road: [places painted window by window](../skills/nb3-pixel-scene-craft/references/painted-windows.md)), and the new prop and paper-doll skills live in `skills/`. `studio_64` characters, paper dolls, props and scenes share one scale (a person is 57 px tall, 32 px are one metre), one ground row and one camera, so a character, a chair and a street from different folders fit together at once.
 2. **🫀 [Living Motion Guide](../references/living-motion-guide.md)** for characters: exact walk and run speeds of every archetype, breathing and blinking, how to sit on a chair without floating, actions as *poses × rhythm × a thing in the hand*, and the mistakes no QC number finds.
-3. **🧩 Claude Code plugin marketplace**: add the repository once, then install all four skills or one.
+3. **🧩 Claude Code plugin marketplace**: add the repository once, then install all five skills or one.
 
 ![Heron Mill at night: somebody walks from the jetty to a bench and sits down](../skills/nb3-pixel-scene-craft/samples/heron_mill_walk.gif)
 
@@ -87,7 +87,7 @@ Everything below is **100% clean-room original**, bundled right inside this repo
 | **🦴 `mannequins/`** | **40 Procedural CC0 2-Bone IK Mannequin Sheets (1,952 frames total, `0` clipping!)** covering **Humanoid `iso8` + `topdown4`** (`V5.3` 24 sheets), **2D Side-Scroller `side2`** (`side_chibi_64`, 4 sheets), AND **🆕 V3 Parametric Quadruped `quad_iso8`** (`cat_chibi / dog_shiba / teacup_piggy / fox_spirit`, 12 sheets + 60 `200×150` `2×4` cards!) | **CC0-1.0** |
 | **🎭 `mannequins/actions/`** | **14 Universal Everyday NPC Action Skeletons** (`studio_64`, 2-dir & 4-dir, 4-frame loops — sleeping, tea-toasting, eating, chatting, arguing, bowing, clapping, waving, stretching, etc.) with strict `propScope` rules (zero furniture baked in!) | **CC0-1.0** |
 | **🛠️ `tools/`** | **7 Zero-Setup Python CLI Scripts** (`uv run --with pillow --with numpy`): V5.3 humanoid generator (`build_mannequin_library.py`), V2 `side2` generator (`build_side2_mannequins.py`), **🆕 V3 Agent-Adaptive Parametric Quadruped CLI (`build_quad_mannequins.py`)**, V3 native-pitch + pink-safe fixed-slot extractor (`extract_nb3_strip.py`), stabilizer & gait QC (`stabilize_strip.py`), and auto-mirroring sheet assembler (`assemble_sheet.py`) | **MIT** |
-| **🆕 `skills/`** | **3 complete sister skills**: living scenes with a finished starter place and 30 ready props, single props / plants / small animals, and a paper doll with a body and ten sample pieces. Each with its own `SKILL.md`, `LICENSE` and samples | **MIT** code · **CC0-1.0** art |
+| **🆕 `skills/`** | **4 complete sister skills**: living scenes with a finished starter place and 30 ready props, isometric places turned into top-down, single props / plants / small animals, and a paper doll with a body and ten sample pieces. Each with its own `SKILL.md`, `LICENSE` and samples | **MIT** code · **CC0-1.0** art |
 | **📖 `SKILL.md` & `references/`** | **Full V3 Agent Runbook** (4-question onboarding, Pilot Gate, Agent-Adaptive Species Morph Protocol, Mode A Auto + Mode B Web Relay), battle-tested NB3 prompt cookbook (`prompt-templates.md`, incl. **Templates S1/S2 & Q1/Q2**), Godot 4 / Unity / Phaser 3 / RPG Maker import cheat sheet (`engine-import-guide.md`), and **🆕 V3.1 living-motion guide** (`living-motion-guide.md`) | **MIT** |
 | **🖥️ `viewer/index.html`** | **Interactive Local Browser Viewer** with strict integer pixel scaling, starter prompt copier, 8-dir compass inspector, and playable WASD courtyard sandbox | **MIT** |
 
@@ -217,14 +217,14 @@ From the card to a painted figure in one order (about US$0.025), cut by `extract
 
 Works with **Antigravity**, **Claude Code**, **Cursor**, **Codex**, or standalone CLI + Gemini/Flow web!
 
-### All four skills / 四个一起装 ⭐
+### All five skills / 五个一起装 ⭐
 One clone, updated later with `git pull` / 一次克隆，以后 `git pull` 就能更新：
 
 ```bash
 # Antigravity (global — one-line install)
 git clone https://github.com/cayden970207/nb3-pixel-craft.git ~/.gemini/config/skills/nb3-pixel-character-craft
 
-# 🆕 Claude Code (global — all four skills show up by themselves)
+# 🆕 Claude Code (global — all five skills show up by themselves)
 git clone https://github.com/cayden970207/nb3-pixel-craft.git ~/.claude/skills/nb3-pixel-character-craft
 
 # Or project-local (.agents/skills/ — works across Antigravity / Cursor / Codex)
@@ -235,6 +235,7 @@ git clone https://github.com/cayden970207/nb3-pixel-craft.git ./.agents/skills/n
 ```bash
 # Any agent, with npx skills (take --skill away for the whole family)
 npx skills add cayden970207/nb3-pixel-craft --skill nb3-pixel-scene-craft
+npx skills add cayden970207/nb3-pixel-craft --skill nb3-pixel-topdown-craft
 npx skills add cayden970207/nb3-pixel-craft --skill nb3-pixel-prop-craft
 npx skills add cayden970207/nb3-pixel-craft --skill nb3-pixel-paperdoll-craft
 ```
@@ -245,13 +246,16 @@ npx skills add cayden970207/nb3-pixel-craft --skill nb3-pixel-paperdoll-craft
 # only scenes / 只要场景
 /plugin install nb3-pixel-scene-craft --marketplace cayden970207/nb3-pixel-craft
 
+# only top-down / 只要等距转俯视
+/plugin install nb3-pixel-topdown-craft --marketplace cayden970207/nb3-pixel-craft
+
 # only props, plants, animals / 只要道具、植物、小动物
 /plugin install nb3-pixel-prop-craft --marketplace cayden970207/nb3-pixel-craft
 
 # only paper dolls / 只要纸娃娃
 /plugin install nb3-pixel-paperdoll-craft --marketplace cayden970207/nb3-pixel-craft
 
-# all four / 四个一起
+# all five / 五个一起
 /plugin install nb3-pixel-character-craft --marketplace cayden970207/nb3-pixel-craft
 ```
 
@@ -315,6 +319,10 @@ S=skills/nb3-pixel-prop-craft
 uv run --with pillow --with numpy --with scipy python3 $S/scripts/starter_animal.py cells $S/samples/duck_sheet.png look duck --row 0 --width 200 --stand --fps 6
 uv run --with pillow --with numpy --with scipy python3 $S/scripts/starter_animal.py bend $S/samples/koi.png look koi --head left --frames 16 --amp 3 --fps 12
 
+# 🏠 Top-down: one small house as a plan from two cameras -> look/iso.png, look/top.png
+S=skills/nb3-pixel-topdown-craft; mkdir -p look
+for V in iso top; do uv run --with pillow --with numpy --with scipy python3 $S/scripts/two_view.py draw $S/starter/snow_home.py --view $V --out look/$V.png; done
+
 # 🏡 Living scene: Heron Mill, from code to a place you can walk in (needs Blender 5.2; about ten minutes)
 export BLENDER=/path/to/blender PY=python3        # Python 3.12 with: pip install numpy scipy numba pillow
 $PY skills/nb3-pixel-scene-craft/scripts/new_project.py my_town
@@ -330,12 +338,13 @@ See [references/engine-import-guide.md](../references/engine-import-guide.md) fo
 
 ```text
 nb3-pixel-craft/
-├── SKILL.md                       # The character skill + the signpost to its three sisters
+├── SKILL.md                       # The character skill + the signpost to its four sisters
 ├── README.md                      # Bilingual visual tour & quickstart
 ├── LICENSE                        # Dual License: CC0-1.0 (art/starters/mannequins) + MIT (code)
-├── .claude-plugin/                # Claude Code plugin & marketplace: all four skills, or one
-├── skills/                        # 🆕 V3.1 Three complete sister skills, each usable alone
+├── .claude-plugin/                # Claude Code plugin & marketplace: all five skills, or one
+├── skills/                        # 🆕 V3.1 Four complete sister skills, each usable alone
 │   ├── nb3-pixel-scene-craft/     # 🏡 Living isometric scenes: kit, starter place, 30 ready props + painted 5.25× road
+│   ├── nb3-pixel-topdown-craft/   # 🏠 The same place isometric and 3/4 top-down, from one plan in metres
 │   ├── nb3-pixel-prop-craft/      # 🫖 Single props, plants & small animals, sheet cutting, sprite checks
 │   └── nb3-pixel-paperdoll-craft/ # 👗 One body in 56 poses, clothes as layers, everyday actions
 ├── starters/                      # ⭐ 15 Studio-Grade Style Starters (12 humanoid + 3 quadruped pets)
@@ -360,7 +369,7 @@ nb3-pixel-craft/
 │   ├── extract_nb3_strip.py       # Lossless virtual-grid + V2 --auto-pitch native-pitch extractor
 │   ├── stabilize_strip.py         # Rigid head/hat stabilizer & honest gait physics QC
 │   └── assemble_sheet.py          # One-click sheet stitcher, auto-mirror & QC auditor (iso8/topdown4/side2/quad_iso8)
-├── tests/                         # python3 -m unittest discover -s tests: names, links, shared files of all four skills
+├── tests/                         # python3 -m unittest discover -s tests: names, links, shared files of all five skills
 ├── samples/                       # Verified showcase posters, 11 animated GIFs & playable strips
 └── viewer/
     └── index.html                 # Interactive integer-zoom live previewer + WASD playable sandbox
@@ -380,4 +389,4 @@ nb3-pixel-craft/
 
 - **All Style Starters, Mannequins, `ref2` Pose Cards, Action Skeletons, and Showcase Samples (`starters/`, `mannequins/`, `samples/`)**: **CC0 1.0 Universal (Public Domain)** — 100% clean-room original; free for commercial and indie games with no attribution required.
 - **All Scripts, Viewer, and Documentation (`tools/`, `viewer/`, `*.md`)**: **MIT License**.
-- **The sister skills (`skills/*`)** keep the same split, each with its own `LICENSE`: pictures **CC0-1.0**, code and text **MIT**. One exception: `skills/nb3-pixel-paperdoll-craft/samples/in_a_game.gif` is a screenshot of a game, all rights reserved.
+- **The sister skills (`skills/*`)** keep the same split, each with its own `LICENSE`: pictures **CC0-1.0**, code and text **MIT**. One exception: `skills/nb3-pixel-paperdoll-craft/samples/in_a_game.gif` and the folders `samples/game/` and `samples/trial/` show a game and its trials, all rights reserved.

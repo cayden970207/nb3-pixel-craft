@@ -212,6 +212,20 @@ npx skills add cayden970207/nb3-pixel-craft
 
 → [场景技能](./skills/nb3-pixel-scene-craft/SKILL.md) · [全部零件](./skills/nb3-pixel-scene-craft/references/kit-parts.md) · [会动的东西](./skills/nb3-pixel-scene-craft/references/movement.md) · [可以走的地面](./skills/nb3-pixel-scene-craft/references/walkable.md)
 
+### 同一个地方，换成俯视
+
+<p align="center"><img src="./skills/nb3-pixel-topdown-craft/samples/trial/home_night.webp" width="100%" alt="夜里雪地上的小屋：左边斜着看，右边从上面看"></p>
+
+左边是等距斜视角，右边是俯视，就是种田游戏、小镇游戏的那种视角。**它们是同一个家。** 整个地方先用米数写一次，再从两个镜头各画一遍，所以门、菜地、小路都不会跑位。然后让画图模型照着画，先画左边，再画右边。
+
+俯视适合种菜、开门、捡东西。不过它是另外一套图：已经做好的等距小镇不能直接换过去，两种视角也不要放在同一个游戏里。目前我们只用这个方法做了图，还没有做成可以走进去的地方。
+
+**花费：** 上面两个角度一共 4 张图，US$0.10，每张都是一次画成。晚上的灯光不用花钱。
+
+**可以这样说：** *「用 nb3-pixel-topdown-craft，我要一个带菜地的农舍，从上面看。先给我看两个角度的布局和价钱，再开始画。」*
+
+→ [等距转俯视技能](./skills/nb3-pixel-topdown-craft/SKILL.md) · [下单用的文字](./skills/nb3-pixel-topdown-craft/references/prompts.md) · [一个精致小场景怎么做](./skills/nb3-pixel-scene-craft/references/small-rich-scene.md)
+
 ## 4. 道具、植物和小动物
 
 <table><tr>
@@ -345,6 +359,8 @@ npx skills add cayden970207/nb3-pixel-craft
 | 一个日常动作 | 1–2 | US$0.03–0.05 |
 | 一件新衣服 | 2 | US$0.05 |
 | 一件画的道具 | 1 | US$0.03 |
+| 一个精致小场景 | 2–4 | US$0.05–0.10 |
+| 同一个地方，等距加俯视 | 4 | US$0.10 |
 | 代码做的场景、样品衣服、家具 | 0 | 免费 |
 
 最大的 `heroic_128`，每个方向要多一倍的图。有时候一张图会失败，要重做。AI 助手必须先告诉你价钱，才能下单。
@@ -357,6 +373,7 @@ npx skills add cayden970207/nb3-pixel-craft
 - 14 个动作的白模不久前重画过，之后只有喝茶真的生过图。其他动作请先测试一个方向。
 - 坐着的人只在 64 的大小试过，其他大小的尺寸是算出来的。
 - 三种光在户外场景已经证明可行，室内的夜晚要多试几次。
+- 俯视的地方目前只是图。在里面走路、坐下、走到东西后面，都还没有做。
 - 生图模型会出错。所以要先做测试，也所以你要自己看一眼。
 
 ## 给 AI 助手看
@@ -369,6 +386,7 @@ npx skills add cayden970207/nb3-pixel-craft
 |---|---|
 | 人、四条腿的宠物、走、跑、日常动作 | [`nb3-pixel-character-craft`](./SKILL.md) |
 | 整个地方、光、水、可以走的地面 | [`nb3-pixel-scene-craft`](./skills/nb3-pixel-scene-craft/SKILL.md) |
+| 俯视的地方，或者把等距的地方转成俯视 | [`nb3-pixel-topdown-craft`](./skills/nb3-pixel-topdown-craft/SKILL.md) |
 | 一件东西、植物、鸟、鱼、要修的图 | [`nb3-pixel-prop-craft`](./skills/nb3-pixel-prop-craft/SKILL.md) |
 | 换衣服、所有人共用的动作 | [`nb3-pixel-paperdoll-craft`](./skills/nb3-pixel-paperdoll-craft/SKILL.md) |
 | 人坐椅子、站柜台、走过门 | [`figures-and-objects.md`](./skills/nb3-pixel-paperdoll-craft/references/figures-and-objects.md) |
@@ -397,6 +415,6 @@ npx skills add cayden970207/nb3-pixel-craft
 
 图片是 [CC0](./LICENSE)：可以免费用在你的游戏里，不用署名。代码和文字是 MIT。
 
-不能拿去用、只供观看、保留所有权利的，是作者游戏的截图：`docs/home/game/` 和 `skills/nb3-pixel-scene-craft/samples/game/` 里的全部图片，和 `skills/nb3-pixel-paperdoll-craft/samples/in_a_game.gif`。
+不能拿去用、只供观看、保留所有权利的，是作者游戏的截图：`docs/home/game/` 和 `skills/nb3-pixel-scene-craft/samples/game/` 里的全部图片，和 `skills/nb3-pixel-paperdoll-craft/samples/in_a_game.gif`；还有 `skills/nb3-pixel-scene-craft/samples/trial/` 和 `skills/nb3-pixel-topdown-craft/samples/trial/` 里的试做图。
 
 *这个仓库以前叫 `nb3-pixel-character-craft`。旧链接照样能用，已经装好的不用重装。*

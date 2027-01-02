@@ -4,11 +4,11 @@
     "name": "cayden970207",
     "url": "https://github.com/cayden970207"
   },
-  "description": "Pixel-art skills for AI agents: characters and pets, whole living isometric scenes, props / plants / small animals, and paper-doll clothes. Take all four or one.",
+  "description": "Pixel-art skills for AI agents: characters and pets, whole living isometric scenes, the same place seen top-down, props / plants / small animals, and paper-doll clothes. Take all five or one.",
   "plugins": [
     {
       "name": "nb3-pixel-character-craft",
-      "description": "ALL FOUR skills: characters and pets as game-ready sprite sheets, with scenes, props and paper dolls next door. 四个像素技能一次装齐。",
+      "description": "ALL FIVE skills: characters and pets as game-ready sprite sheets, with scenes, top-down places, props and paper dolls next door. 五个像素技能一次装齐。",
       "source": "./",
       "keywords": ["pixel-art", "character", "sprite-sheet", "walk-cycle", "nano-banana"]
     },
@@ -18,6 +18,13 @@
       "source": "./skills/nb3-pixel-scene-craft",
       "homepage": "https://github.com/cayden970207/nb3-pixel-craft/tree/main/skills/nb3-pixel-scene-craft",
       "keywords": ["pixel-art", "isometric", "scene", "blender", "day-night"]
+    },
+    {
+      "name": "nb3-pixel-topdown-craft",
+      "description": "Only top-down: an isometric place turned into the same place seen 3/4 top-down, from one plan in metres, painted by an image model, by day and at night. 只装等距转俯视。",
+      "source": "./skills/nb3-pixel-topdown-craft",
+      "homepage": "https://github.com/cayden970207/nb3-pixel-craft/tree/main/skills/nb3-pixel-topdown-craft",
+      "keywords": ["pixel-art", "top-down", "isometric", "scene", "farm-game"]
     },
     {
       "name": "nb3-pixel-prop-craft",

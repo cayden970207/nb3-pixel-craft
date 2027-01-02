@@ -9,24 +9,26 @@ description: >-
   Starter templates (humanoid + quadruped pets) paired with 100% clean-room CC0 2-Bone IK
   greyscale mannequins, an Agent-Adaptive Parametric Quadruped CLI compiler, native-pitch
   lossless virtual-grid extraction, auto-mirroring sprite sheet assembly, and game-engine
-  import parameters. Also the entry to its three sister skills in `skills/`: whole living
-  isometric pixel scenes, single props / plants / small animals, and paper-doll clothes as
-  layers (做场景、做道具、纸娃娃换装).
+  import parameters. Also the entry to its four sister skills in `skills/`: whole living
+  isometric pixel scenes, the same place seen top-down, single props / plants / small animals,
+  and paper-doll clothes as layers (做场景、等距转俯视、做道具、纸娃娃换装).
 ---
 
 # Nano Banana 3 Pixel Character Craft V3.1 (`nb3-pixel-character-craft`)
 
 **Pick a Studio Style Starter (Human or Quadruped Pet) → Restyle it in Nano Banana 3 → Stamp onto CC0 `iso8` / `topdown4` / `side2` / `quad_iso8` 2-Bone IK Mannequins (with live Agent-Adaptive Anatomy Sliders!) → Extract & Auto-Assemble a game-ready sprite sheet.**
 
-## 🧭 Which Skill? One Clone = Four Skills
+## 🧭 Which Skill? One Clone = Five Skills
 
-This file is the **character skill**. The same folder holds three sister skills. **Look here FIRST, open the one that fits, and then work by its rules:**
+This file is the **character skill**. The same folder holds four sister skills. **Look here FIRST, open the one that fits, and then work by its rules:**
 
 | The user wants… | Read |
 |---|---|
 | a person, a four-legged pet, a walk / run / idle / action sheet · 角色、宠物、走路动作 | **this file** |
 | a **whole place**: room, street, harbour, map, greybox → pixels, morning / sunset / night, moving water, ground to walk on · 场景、地图、灯光、动起来 | [`skills/nb3-pixel-scene-craft/SKILL.md`](./skills/nb3-pixel-scene-craft/SKILL.md) |
 | a place that looks **painted by hand from far and near**, full of small things: library, shop, home, garden · 近看也精致的场景 | [`painted-windows.md`](./skills/nb3-pixel-scene-craft/references/painted-windows.md) |
+| a place seen **from above** (3/4 top-down, farm and village games), or an isometric place **turned into top-down** · 俯视角、等距转俯视、换视角 | [`skills/nb3-pixel-topdown-craft/SKILL.md`](./skills/nb3-pixel-topdown-craft/SKILL.md) |
+| **one small corner, rich as a picture**, in 2 to 4 pictures · 一个精致小场景 | [`small-rich-scene.md`](./skills/nb3-pixel-scene-craft/references/small-rich-scene.md) |
 | **one thing**: prop, furniture, food, plant, bird, fish, crab, a painted sheet cut into sprites, a sprite that is blurred or has pink rims · 道具、家具、植物、小动物、抠图 | [`skills/nb3-pixel-prop-craft/SKILL.md`](./skills/nb3-pixel-prop-craft/SKILL.md) |
 | a **lovable pet with a whole life**: sits down, lies down, sleeps, eats, is stroked; or pets that look stiff, as if made by code · 可爱的宠物、坐下、趴下、睡觉、宠物太僵 | [`pets.md`](./skills/nb3-pixel-prop-craft/references/pets.md) |
 | **people and furniture together**: seat height, sitting down, two on a sofa, what is drawn in front, doors, counters · 人和家具怎么配合 | [`figures-and-objects.md`](./skills/nb3-pixel-paperdoll-craft/references/figures-and-objects.md) |
